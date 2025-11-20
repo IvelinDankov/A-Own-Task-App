@@ -1,0 +1,39 @@
+.form {
+  max-width: 30rem;
+  display: block;
+  border: 1px solid #000;
+  padding: 3rem 4rem;
+  background-color: #21201b;
+  margin: 5rem auto;
+  border-radius: 0.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.26);
+}
+
+label {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #f2e090;
+}
+
+input,
+textarea {
+  margin-top: 0.5rem;
+  width: 100%;
+  padding: 0.7rem;
+  font-size: 1rem;
+  border: 1px solid #000;
+  background-color: #3d3c39;
+  color: #fff;
+  border-radius: 0.25rem;
+}
+
+button {
+  margin-top: 1.5rem;
+  padding: 0.7rem 1.5rem;
+  font-size: 1rem;
+  color: #2c2a21;
+  background-color: #f2e090;
+  border: none;
+  border-radius: 0.25rem;
+  cursor: pointer;
+}

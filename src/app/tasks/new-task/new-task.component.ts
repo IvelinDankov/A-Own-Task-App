@@ -1,0 +1,27 @@
+import {
+  Component,
+  ElementRef,
+  inject,
+  output,
+  viewChild,
+} from "@angular/core";
+import { FormsModule } from "@angular/forms";
+import { Task } from "../task.model.js";
+import { TasksService } from "../tasks.service.js";
+
+@Component({
+  selector: "app-new-task",
+  imports: [FormsModule],
+  templateUrl: "./new-task.component.html",
+  styleUrl: "./new-task.component.css",
+})
+export class NewTaskComponent {
+  private taskService = inject(TasksService);
+
+  form = viewChild.required<ElementRef<HTMLFormElement>>("form");
+
+  onSubmitTask(title: string, description: string) {
+    this.taskService.addTask({ title, description });
+    this.form().nativeElement.reset();
+  }
+}
