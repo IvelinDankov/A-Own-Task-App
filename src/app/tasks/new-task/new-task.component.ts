@@ -8,10 +8,11 @@ import {
 import { FormsModule } from "@angular/forms";
 import { Task } from "../task.model.js";
 import { TasksService } from "../tasks.service.js";
+import { ButtonComponent } from "../../shared/button/button.component";
 
 @Component({
   selector: "app-new-task",
-  imports: [FormsModule],
+  imports: [FormsModule, ButtonComponent],
   templateUrl: "./new-task.component.html",
   styleUrl: "./new-task.component.css",
 })

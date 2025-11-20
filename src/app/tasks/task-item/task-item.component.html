@@ -20,16 +20,16 @@
 
   <form (ngSubmit)="onChangeStatus(task().id, status.value)">
     <select #status>
-      <option value="open" [selected]="task().status === 'OPEN'">Open</option>
-      <option value="in-progress" [selected]="task().status === 'IN_PROGRESS'">
-        In-Progress
+      @for (option of taskOptions; track option.value) {
+
+      <option
+        [value]="option.value"
+        [selected]="task().status === option.status"
+      >
+        {{ option.text }}
       </option>
-      <option value="done" [selected]="task().status === 'DONE'">
-        Completed
-      </option>
+      }
     </select>
-    <p>
-      <button type="submit">Change Status</button>
-    </p>
+    <button appButton>Change Status</button>
   </form>
 </article>

@@ -1,15 +1,17 @@
 import { Component, computed, inject, input } from "@angular/core";
-import { Task, TaskStatus } from "../task.model.js";
+import { Task, TASK_INJECTOR_TOKEN, TaskStatus } from "../task.model.js";
 import { FormsModule } from "@angular/forms";
 import { TasksService } from "../tasks.service.js";
+import { ButtonComponent } from "../../shared/button/button.component";
 
 @Component({
   selector: "app-task-item",
-  imports: [FormsModule],
+  imports: [FormsModule, ButtonComponent],
   templateUrl: "./task-item.component.html",
   styleUrl: "./task-item.component.css",
 })
 export class TaskItemComponent {
+  taskOptions = inject(TASK_INJECTOR_TOKEN);
   private taskService = inject(TasksService);
   task = input.required<Task>();
 
@@ -48,6 +50,14 @@ export class TaskItemComponent {
   }
 
   onDeleteTask(taskId: string) {
-    this.taskService.deleteTask(taskId);
+    const confirmation = window.confirm(
+      "Are you sure, you want to delete this taks?"
+    );
+
+    if (confirmation) {
+      this.taskService.deleteTask(taskId);
+    } else {
+      return;
+    }
   }
 }

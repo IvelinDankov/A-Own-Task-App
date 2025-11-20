@@ -1,14 +1,22 @@
 import { Component, computed, inject, signal } from "@angular/core";
 import { TaskItemComponent } from "../task-item/task-item.component";
 import { TasksService } from "../tasks.service.js";
+import { TASK_INJECTOR_TOKEN, taskTypeOptions } from "../task.model.js";
 
 @Component({
   selector: "app-task-list",
   imports: [TaskItemComponent],
   templateUrl: "./task-list.component.html",
   styleUrl: "./task-list.component.css",
+  providers: [
+    {
+      provide: TASK_INJECTOR_TOKEN,
+      useValue: taskTypeOptions,
+    },
+  ],
 })
 export class TaskListComponent {
+  taskOptions = inject(TASK_INJECTOR_TOKEN);
   private taskService = inject(TasksService);
 
   selectedFilter = signal("All");
